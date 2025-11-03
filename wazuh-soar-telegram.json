@@ -1,0 +1,53 @@
+{
+  "workspace_id": "aa1cfd5c-b603-436a-be75-84f0512fee73",
+  "workflow_id": "41b423e1-ae9b-4e43-b1de-16b31799ea8e",
+  "created_at": "2025-11-03T03:08:22.283370Z",
+  "updated_at": "2025-11-03T03:08:22.283780Z",
+  "version": 2,
+  "definition": {
+    "title": "apip2",
+    "description": "New workflow created Oct 30, 2025, 07:09:35",
+    "entrypoint": {
+      "ref": null,
+      "expects": {}
+    },
+    "actions": [
+      {
+        "ref": "http_request",
+        "description": "",
+        "action": "core.http_request",
+        "args": {
+          "url": "https://api.telegram.org/botXXX:XXX/sendMessage",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "payload": {
+            "text": "Alert from Wazuh-SOAR! ${{ TRIGGER }}",
+            "chat_id": "ENTER-YOUR-CHAT-ID"
+          }
+        },
+        "depends_on": [],
+        "interaction": null,
+        "run_if": null,
+        "for_each": [],
+        "retry_policy": {
+          "max_attempts": 1,
+          "timeout": 300,
+          "retry_until": null
+        },
+        "start_delay": 0,
+        "wait_until": null,
+        "join_strategy": "all",
+        "environment": null
+      }
+    ],
+    "config": {
+      "environment": "default",
+      "timeout": 0
+    },
+    "triggers": [],
+    "returns": null,
+    "error_handler": ""
+  }
+}

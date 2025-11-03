@@ -1,0 +1,41 @@
+sudo docker exec -it single-node-wazuh.manager-1 /bin/bash
+
+dnf install python3-pip -y
+
+nano /var/ossec/integrations/custom-apip-soar
+
+nano /var/ossec/integrations/custom-apip-soar.py
+
+chown root:wazuh /var/ossec/integrations/custom-apip-soar*
+chmod 750 /var/ossec/integrations/custom-apip-soar*
+
+ls -lah /var/ossec/integrations/
+
+nano /var/ossec/etc/ossec.conf
+
+    <integration>
+        <name>custom-apip-soar</name>
+        <level>3</level>
+        <hook_url>http://34.101.54.128/api/webhooks/wf_6rloiJbVGHyb520NoPB5Oi/f8e09e3a8f56a951a03cb973a5046006f336742b9c178892388998bd32294fc6</hook_url>
+        <alert_format>json</alert_format>
+    </integration>
+
+sudo docker restart single-node-wazuh.manager-1
+
+
+
+tail -f /var/ossec/logs/ossec.log
+
+
+
+======================================
+
+
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"test":"hello from manual trigger","severity":5,"agent":"manual-test"}' \
+  http://34.101.54.128/api/webhooks/wf_6rloiJbVGHyb520NoPB5Oi/f8e09e3a8f56a951a03cb973a5046006f336742b9c178892388998bd32294fc6
+
+
+
+======================================
